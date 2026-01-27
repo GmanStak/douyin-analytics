@@ -126,6 +126,6 @@ Jieba 中文分词库
 Flask Web框架
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/yourusername">J</a>
+  Made with ❤️ by <a href="https://github.com/yourusername">GS</a>
 </p>
 ```
