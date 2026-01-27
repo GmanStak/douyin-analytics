@@ -10,16 +10,82 @@
 ## 📊 项目架构
 ```bash
 douyin_analytics/
-├── src/
-│   ├── crawler/      # 数据采集层 (Day 1)
-│   ├── database/     # 数据存储层 (Day 2)
-│   ├── analysis/     # EDA与可视化 (Day 3-4)
-│   ├── nlp/          # 自然语言处理 (Day 5)
-│   └── ml/           # 机器学习 (Day 6)
-├── dashboard/        # Web看板 (Day 7)
-├── data/             # 数据文件（CSV/SQLite）
-├── charts/           # 生成的图表
-└── reports/          # 自动生成的报告
+├── 📂 config/                    # 配置文件目录
+│   ├── settings.py              # 全局配置
+│   ├── logging_config.py        # 日志配置
+│   └── api_keys.ini            # API密钥（gitignore）
+├── 📂 data/                      # 数据存储（按类型分离）
+│   ├── 📂 raw/                  # 原始CSV数据
+│   │   └── .gitkeep
+│   ├── 📂 processed/            # 清洗后数据
+│   │   └── .gitkeep
+│   └── 📂 db/                   # SQLite数据库文件
+│       └── douyin.db
+├── 📂 src/                       # 源代码（按功能模块化）
+│   ├── __init__.py
+│   ├── 📂 crawler/              # Day1: 数据采集层
+│   │   ├── __init__.py
+│   │   ├── base_crawler.py      # 基础爬虫类
+│   │   ├── douyin_api.py        # 抖音API接口
+│   │   └── scheduler.py         # 定时任务
+│   ├── 📂 database/             # Day2: 数据存储层
+│   │   ├── __init__.py
+│   │   ├── connection.py        # 数据库连接管理
+│   │   ├── models.py           # 数据模型定义
+│   │   └── warehouse.py         # 数据仓库操作
+│   ├── 📂 analysis/             # Day3-4: 分析层
+│   │   ├── __init__.py
+│   │   ├── eda.py              # 探索性分析
+│   │   ├── visualizer.py        # 可视化生成器
+│   │   └── reporter.py          # 报告生成
+│   ├── 📂 nlp/                  # Day5: 文本挖掘层
+│   │   ├── __init__.py
+│   │   ├── segmenter.py         # 分词处理
+│   │   ├── sentiment.py         # 情感分析
+│   │   └── wordcloud_gen.py     # 词云生成
+│   └── 📂 ml/                   # Day6: 机器学习层
+│       ├── __init__.py
+│       ├── clustering.py        # 聚类分析
+│       ├── predictor.py         # 热度预测
+│       └── features.py          # 特征工程
+├── 📂 dashboard/                 # Day7: Web看板（前后端分离）
+│   ├── app.py                   # Flask主应用
+│   ├── 📂 static/               # 静态资源（CSS/JS/图片分离）
+│   │   ├── 📂 css/
+│   │   │   ├── main.css        # 主样式
+│   │   │   ├── charts.css      # 图表专用样式
+│   │   │   └── responsive.css  # 响应式样式
+│   │   ├── 📂 js/
+│   │   │   ├── api.js          # API接口封装
+│   │   │   ├── charts.js       # 图表渲染（ECharts）
+│   │   │   ├── dashboard.js    # 看板逻辑
+│   │   │   └── real-time.js    # 实时更新
+│   │   └── 📂 images/          # 生成的分析图表
+│   │       ├── trend_daily.png
+│   │       ├── wordcloud.png
+│   │       └── heatmap.png
+│   └── 📂 templates/            # HTML模板
+│       ├── base.html           # 基础模板
+│       ├── index.html          # 首页看板
+│       ├── analysis.html       # 深度分析页
+│       └── report.html         # 报告页面
+├── 📂 logs/                      # 日志文件
+│   └── app.log
+├── 📂 reports/                   # 自动生成的报告
+│   ├── 20250127_eda_report.md
+│   └── 20250127_summary.html
+├── 📂 tests/                     # 单元测试
+│   ├── test_crawler.py
+│   ├── test_database.py
+│   └── test_analysis.py
+├── 📂 scripts/                   # 工具脚本
+│   ├── init_db.py              # 初始化数据库
+│   ├── backup.sh               # 备份脚本
+│   └── run_pipeline.sh         # 一键运行
+├── 📄 requirements.txt           # Python依赖
+├── 📄 config.yaml               # 简易配置（可选）
+├── 📄 .gitignore               # Git忽略文件
+└── 📄 run.py                    # 项目主入口
 ```
 
 
