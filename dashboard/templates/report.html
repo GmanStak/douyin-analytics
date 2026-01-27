@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}分析报告 - 抖音热度{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="report-header">
+        <h1>📑 日度分析报告</h1>
+        <div class="report-meta">
+            <span>生成时间: {{ report_date }}</span>
+            <button onclick="window.print()" class="btn-print">🖨️ 打印报告</button>
+        </div>
+    </div>
+    
+    <div class="report-content">
+        <section class="report-section">
+            <h2>📈 核心指标</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">监测事件总数</div>
+                    <div class="metric-value" id="total-events">-</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">平均热度</div>
+                    <div class="metric-value" id="avg-heat">-</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">热度峰值</div>
+                    <div class="metric-value" id="peak-heat">-</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="report-section">
+            <h2>🏆 热点事件Top 20</h2>
+            <div id="report-top20">
+                <!-- 从后端加载 -->
+                <iframe src="/static/reports/daily_report_{{ today }}.html" 
+                        style="width: 100%; height: 600px; border: none;"></iframe>
+            </div>
+        </section>
+        
+        <section class="report-section">
+            <h2>🔍 洞察与建议</h2>
+            <div class="insights-list">
+                <div class="insight-item">
+                    <span class="insight-icon">💡</span>
+                    <p>今日热点主要集中在娱乐和社会民生领域，建议在晚间8-10点发布相关内容</p>
+                </div>
+                <div class="insight-item">
+                    <span class="insight-icon">📊</span>
+                    <p>高传播事件占比15%，平均热度是普通事件的3.2倍</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

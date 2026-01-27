@@ -1,0 +1,36 @@
+name: Auto Generate Report
+
+on:
+  schedule:
+    # 每天 UTC 12:00 (北京时间 20:00) 运行
+    - cron: '0 12 * * *'
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  generate-report:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Run crawler and analysis
+      run: |
+        python run.py crawl
+        python run.py analyze
+
+    - name: Commit and push results
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add data/ charts/ reports/
+        git commit -m "Auto update: Daily report $(date +'%Y-%m-%d')" || echo "No changes"
+        git push

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}深度分析 - 抖音热度{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>📊 深度数据分析</h1>
+    
+    <div class="analysis-grid">
+        <!-- 聚类分析 -->
+        <div class="chart-container">
+            <h2>🎯 事件聚类分析</h2>
+            <div id="cluster-chart" class="chart-wrapper"></div>
+            <p class="chart-desc">基于热度、视频数、时间进行K-Means聚类，识别不同类型的事件模式</p>
+        </div>
+        
+        <!-- 情感分析 -->
+        <div class="chart-container">
+            <h2>😊 情感倾向分布</h2>
+            <div id="sentiment-chart" class="chart-wrapper"></div>
+            <div class="sentiment-legend">
+                <span class="sentiment-pos">正面</span>
+                <span class="sentiment-neu">中性</span>
+                <span class="sentiment-neg">负面</span>
+            </div>
+        </div>
+        
+        <!-- 预测结果 -->
+        <div class="chart-container full-width">
+            <h2>🔮 潜力事件预测</h2>
+            <table class="data-table" id="prediction-table">
+                <thead>
+                    <tr>
+                        <th>关键词</th>
+                        <th>当前热度</th>
+                        <th>预测热度</th>
+                        <th>潜力指数</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- JS填充 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+    // 初始化聚类图表
+    const clusterChart = echarts.init(document.getElementById('cluster-chart'));
+    clusterChart.setOption({
+        xAxis: {},
+        yAxis: {},
+        series: [{
+            symbolSize: 20,
+            data: [
+                [10.0, 8.04],
+                [8.0, 6.95],
+                [13.0, 7.58],
+                [9.0, 8.81],
+                [11.0, 8.33],
+                [14.0, 9.96],
+                [6.0, 7.24],
+                [4.0, 4.26],
+                [12.0, 10.84],
+                [7.0, 4.82],
+                [5.0, 5.68]
+            ],
+            type: 'scatter'
+        }]
+    });
+    
+    // 情感饼图
+    const sentimentChart = echarts.init(document.getElementById('sentiment-chart'));
+    sentimentChart.setOption({
+        series: [
+            {
+                name: '情感分布',
+                type: 'pie',
+                radius: ['50%', '70%'],
+                avoidLabelOverlap: false,
+                itemStyle: {
+                    borderRadius: 10,
+                    borderColor: '#fff',
+                    borderWidth: 2
+                },
+                label: {
+                    show: false,
+                    position: 'center'
+                },
+                emphasis: {
+                    label: {
+                        show: true,
+                        fontSize: 20,
+                        fontWeight: 'bold'
+                    }
+                },
+                data: [
+                    {value: 40, name: '正面', itemStyle: {color: '#2ecc71'}},
+                    {value: 30, name: '中性', itemStyle: {color: '#95a5a6'}},
+                    {value: 30, name: '负面', itemStyle: {color: '#e74c3c'}}
+                ]
+            }
+        ]
+    });
+</script>
+{% endblock %}

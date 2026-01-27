@@ -1,0 +1,54 @@
+# GitLab CI/CD 配置
+image: python:3.10-slim
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+before_script:
+  - python -V
+  - pip install --upgrade pip
+  - pip install -r requirements.txt
+  - pip install pytest pytest-cov
+
+stages:
+  - test
+  - lint
+  - build
+
+# 代码风格检查
+lint:
+  stage: lint
+  script:
+    - pip install flake8 black
+    - flake8 src/ --max-line-length=100 --ignore=E501,W503
+    - black --check src/ --line-length=100
+  allow_failure: true
+
+# 单元测试
+test:
+  stage: test
+  script:
+    - pytest tests/ -v --cov=src --cov-report=xml
+    - cat coverage.xml
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+
+# 构建检查
+build:
+  stage: build
+  script:
+    - python -c "from src.crawler.douyin_api import DouyinCrawler; print('Import OK')"
+    - python -c "from src.database.connection import DatabaseManager; print('DB OK')"
+    - python scripts/init_db.py
+  artifacts:
+    paths:
+      - data/db/

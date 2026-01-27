@@ -1,0 +1,86 @@
+/* 响应式适配 */
+
+/* 平板设备 */
+@media (max-width: 1024px) {
+    .container {
+        padding: 15px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-value {
+        font-size: 1.8em;
+    }
+
+    .data-table {
+        font-size: 0.9em;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px;
+    }
+
+    /* 隐藏不重要列 */
+    .data-table td:nth-child(4),
+    .data-table th:nth-child(4) {
+        display: none;
+    }
+}
+
+/* 小屏手机 */
+@media (max-width: 480px) {
+    .header {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    .chart-container {
+        padding: 15px;
+    }
+
+    .live-indicator {
+        font-size: 0.8em;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .header {
+        background: white !important;
+        color: black !important;
+        box-shadow: none;
+    }
+
+    .live-indicator {
+        display: none;
+    }
+
+    .chart-container {
+        break-inside: avoid;
+    }
+}

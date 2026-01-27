@@ -1,0 +1,27 @@
+2026-01-27 21:36:53,167 - root - INFO - 日志系统初始化完成
+2026-01-27 21:39:30,881 - root - INFO - 日志系统初始化完成
+2026-01-27 21:39:54,600 - root - INFO - 日志系统初始化完成
+2026-01-27 21:40:32,137 - root - INFO - 日志系统初始化完成
+2026-01-27 21:41:45,658 - root - INFO - 日志系统初始化完成
+2026-01-27 21:42:26,643 - root - INFO - 日志系统初始化完成
+2026-01-27 21:42:28,845 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-01-27 21:42:28,845 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:42:28,847 - werkzeug - INFO -  * Restarting with stat
+2026-01-27 21:42:29,625 - root - INFO - 日志系统初始化完成
+2026-01-27 21:42:31,965 - werkzeug - WARNING -  * Debugger is active!
+2026-01-27 21:42:31,969 - werkzeug - INFO -  * Debugger PIN: 136-525-689
+2026-01-27 21:42:32,002 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET / HTTP/1.1" 200 -
+2026-01-27 21:42:32,032 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "[33mGET /static/images/wordcloud.png HTTP/1.1[0m" 404 -
+2026-01-27 21:42:32,041 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "[33mGET /static/images/viral_matrix.png HTTP/1.1[0m" 404 -
+2026-01-27 21:42:32,180 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET /static/css/main.css HTTP/1.1" 200 -
+2026-01-27 21:42:32,183 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET /static/css/responsive.css HTTP/1.1" 200 -
+2026-01-27 21:42:32,194 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET /static/images/trend_daily.png HTTP/1.1" 200 -
+2026-01-27 21:42:32,196 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET /static/js/api.js HTTP/1.1" 200 -
+2026-01-27 21:42:32,201 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET /static/css/charts.css HTTP/1.1" 200 -
+2026-01-27 21:42:32,201 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET /static/js/dashboard.js HTTP/1.1" 200 -
+2026-01-27 21:42:32,261 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET /api/summary HTTP/1.1" 200 -
+2026-01-27 21:42:32,262 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-01-27 21:42:32,298 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:42:32] "GET /api/top10 HTTP/1.1" 200 -
+2026-01-27 21:43:32,310 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:43:32] "GET /api/summary HTTP/1.1" 200 -
+2026-01-27 21:43:32,312 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:43:32] "GET /api/top10 HTTP/1.1" 200 -

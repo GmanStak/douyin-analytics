@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}抖音热度分析系统{% endblock %}</title>
+
+    <!-- 全局CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/charts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+
+    <!-- 第三方库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">🔥 抖音分析</a>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">首页</a></li>
+                <li><a href="/analysis" class="nav-link {% if request.endpoint == 'analysis' %}active{% endif %}">深度分析</a></li>
+                <li><a href="/report" class="nav-link {% if request.endpoint == 'report' %}active{% endif %}">报告</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>&copy; 2024 抖音热度分析系统 | 数据更新时间: <span id="footer-update-time">-</span></p>
+    </footer>
+
+    <!-- 全局JS -->
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script>
+        // 更新页脚时间
+        document.getElementById('footer-update-time').textContent = new Date().toLocaleString();
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
