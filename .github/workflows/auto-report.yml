@@ -26,6 +26,13 @@ jobs:
       run: |
         python run.py crawl
         python run.py analyze
+    - name: Send email report
+      env:
+        EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}  # 在GitHub Secrets中设置
+      run: |
+        # 动态替换配置文件中的密码
+        sed -i "s/your_authorization_code/${EMAIL_PASSWORD}/g" config/config.yaml
+        python run.py send-report
 
     - name: Commit and push results
       run: |
