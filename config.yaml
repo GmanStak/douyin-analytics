@@ -18,3 +18,43 @@ dashboard:
   host: "0.0.0.0"
   port: 5000
   debug: false
+
+email:
+  # 邮件服务商预设：qq/163/126/gmail/outlook/icloud
+  # 使用预设时，只需填写username和password，其他自动配置
+  provider: "qq"
+
+  # SMTP服务器配置（如果不使用预设，需手动配置）
+  # smtp_server: "smtp.qq.com"
+  # smtp_port: 587
+  # use_tls: true
+  # use_ssl: false
+
+  # 发件人邮箱账号和密码（注意：密码通常是授权码，不是登录密码）
+  username: "<youqqid>@qq.com"
+  password: "<授权码>>"  # QQ邮箱请使用授权码
+
+  # 发件人显示名称
+  sender_name: "抖音热度分析机器人"
+
+  # 默认收件人列表（可以填多个）
+  recipients:
+    - "<mail-address>"
+    - "<mail-address>"
+
+  # 邮件发送设置
+  settings:
+    # 是否启用邮件通知
+    enabled: true
+
+    # 日报发送时间（24小时制）
+    daily_report_time: "20:00"
+
+    # 是否发送每日报告
+    send_daily_report: true
+
+    # 热点预警阈值（热度超过此值发送预警邮件）
+    alert_threshold: 10000000  # 1000万
+
+    # 是否启用热点预警
+    enable_alert: true
